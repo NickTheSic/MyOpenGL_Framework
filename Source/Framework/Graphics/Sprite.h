@@ -1,13 +1,13 @@
 #pragma once
 #include <Utilities/ColorList.h>
 
-class Shape
+class Sprite
 {
 	friend class Renderer;
 
 public:
-	Shape();
-	~Shape();
+	Sprite();
+	~Sprite();
 
 	void Init(std::vector<glm::vec2>& points);
 	void Init(std::vector<glm::vec2>& points, GLenum primitive);
@@ -30,4 +30,3 @@ protected:
 	GLuint m_Vao;
 	GLuint m_NumVerts;
 };
-

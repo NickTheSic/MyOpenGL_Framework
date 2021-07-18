@@ -13,5 +13,8 @@ namespace Utilities
 
 	[[nodiscard("We want to use the contents of the file we loaded")]]
 		std::string LoadShaderFromData(std::string& filename);
+
+	[[nodiscard("We want to use the contents of the file we loaded")]]
+		std::string LoadImageFromData(std::string& filename);
 };
 

@@ -49,3 +49,10 @@ std::string Utilities::LoadShaderFromData(std::string& filename)
     full_path.append(filename);
     return LoadCompleteFileFromData(full_path);
 }
+
+std::string Utilities::LoadImageFromData(std::string& filename)
+{
+    std::string full_path = "Images/";
+    full_path.append(filename);
+    return LoadCompleteFileFromData(full_path);
+}

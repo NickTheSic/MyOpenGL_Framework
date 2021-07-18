@@ -1,7 +1,7 @@
 #include "FrameworkPCH.h"
-#include "Shape.h"
+#include "Sprite.h"
 
-Shape::Shape()
+Sprite::Sprite()
 	: m_Color(0)
 	, m_PrimitiveType (GL_LINE_LOOP)
 	, m_Vbo(0)
@@ -10,28 +10,28 @@ Shape::Shape()
 {
 }
 
-Shape::~Shape()
+Sprite::~Sprite()
 {
 	glDeleteVertexArrays(1, &m_Vao);
 	glDeleteBuffers(1, &m_Vbo);
 }
 
-void Shape::Init(std::vector<glm::vec2>& points)
+void Sprite::Init(std::vector<glm::vec2>& points)
 {
 	Init(points, glm::vec3(1.0f, 1.0f, 1.0f), GL_LINE_LOOP);
 }
 
-void Shape::Init(std::vector<glm::vec2>& points, GLenum primitive)
+void Sprite::Init(std::vector<glm::vec2>& points, GLenum primitive)
 {
 	Init(points, glm::vec3(1.0f, 1.0f, 1.0f), primitive);
 }
 
-void Shape::Init(std::vector<glm::vec2>& points, const glm::vec3& col)
+void Sprite::Init(std::vector<glm::vec2>& points, const glm::vec3& col)
 {
 	Init(points, col, GL_LINE_LOOP);
 }
 
-void Shape::Init(std::vector<glm::vec2>& points, const glm::vec3& col, GLenum primitive)
+void Sprite::Init(std::vector<glm::vec2>& points, const glm::vec3& col, GLenum primitive)
 {
 	m_Color = col;
 	m_NumVerts = static_cast<int>(points.size());
@@ -51,7 +51,7 @@ void Shape::Init(std::vector<glm::vec2>& points, const glm::vec3& col, GLenum pr
 	glBindVertexArray(0);
 }
 
-void Shape::MakeCircle(float radius,const glm::vec3& col, GLenum primitive)
+void Sprite::MakeCircle(float radius,const glm::vec3& col, GLenum primitive)
 {
 	int count = 12;
 
@@ -67,12 +67,12 @@ void Shape::MakeCircle(float radius,const glm::vec3& col, GLenum primitive)
 	Init(vertices, col, primitive);
 }
 
-void Shape::MakeSqaure(float width,const glm::vec3& col, GLenum primitive)
+void Sprite::MakeSqaure(float width,const glm::vec3& col, GLenum primitive)
 {
 	MakeRectangle(width, width, col, primitive);
 }
 
-void Shape::MakeRectangle(float width, float height, const glm::vec3& col, GLenum primitive)
+void Sprite::MakeRectangle(float width, float height, const glm::vec3& col, GLenum primitive)
 {
 	std::vector<glm::vec2> points =
 	{
@@ -85,12 +85,12 @@ void Shape::MakeRectangle(float width, float height, const glm::vec3& col, GLenu
 	Init(points, col, primitive);
 }
 
-void Shape::SetColor(const glm::vec3& col)
+void Sprite::SetColor(const glm::vec3& col)
 {
 	m_Color = col;
 }
 
-void Shape::SetPrimitive(GLenum primitive)
+void Sprite::SetPrimitive(GLenum primitive)
 {
 	m_PrimitiveType = primitive;
 }
