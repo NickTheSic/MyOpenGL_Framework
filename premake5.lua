@@ -8,7 +8,7 @@ LibOutputDir  = (WorkingDirectory.."/bin/" ..outputdir.. "/Lib")
 
 
 --Name of the current game project
-GameName = "ArcadeCollection"
+GameName = "CardGameCollection"
 
 
 --Project names as a variable
